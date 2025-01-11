@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domain1</title>
+</head>
+<body>
+  <h1>Domain1: Sending LocalStorage Data</h1>
+  <iframe id="receiver" src="http://127.0.0.1:51540/receiver.html" style="display: none;"></iframe>
+  <button id="sendData">Send LocalStorage Data</button>
+
+  <script>
+    // Add some sample data to localStorage
+    localStorage.setItem('username', 'JohnDoe');
+    localStorage.setItem('email', 'john@example.com');
+
+    const sendDataButton = document.getElementById('sendData');
+    const receiver = document.getElementById('receiver');
+
+    // Function to send data via postMessage
+    function sendData() {
+      const data = {
+        username: localStorage.getItem('username'),
+        email: localStorage.getItem('email'),
+      };
+      console.log('DATA--------------------------', data)
+
+      // Send message to the iframe (domain2)
+      receiver.contentWindow.postMessage(data, 'http://127.0.0.1:51540/receiver.html');
+    }
+
+    // Send data on button click
+    sendDataButton.addEventListener('click', sendData);
+
+    // Optional: Set up a heartbeat mechanism to send data periodically
+    setInterval(sendData, 5000); // Sends data every 5 seconds
+  </script>
+</body>
+</html>
